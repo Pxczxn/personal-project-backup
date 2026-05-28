@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "finding_id",
+    "severity",
+    "blocking",
+    "signals",
+    "policy_id",
+    "location",
+    "evidence",
+    "reproduction",
+    "verification"
+  ],
+  "properties": {
+    "finding_id": { "type": "string" },
+    "severity": {
+      "type": "string",
+      "enum": ["critical", "high", "medium", "low"]
+    },
+    "blocking": { "type": "boolean" },
+    "signals": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "policy_id": { "type": "string" },
+    "location": {
+      "type": "object",
+      "required": ["file", "line"],
+      "properties": {
+        "file": { "type": "string" },
+        "line": { "type": "integer" },
+        "symbol": { "type": "string" }
+      }
+    },
+    "evidence": { "type": "string" },
+    "reproduction": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "verification": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

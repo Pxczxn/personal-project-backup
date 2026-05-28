@@ -1,0 +1,19 @@
+policies:
+  - id: PERF-001
+    title: SQL call inside loop can create N+1 query behavior
+    agent: performance
+    correlate:
+      required_signals:
+        - sql_loop_detected
+      required_facts: []
+      missing_facts: []
+    severity: medium
+    blocking: false
+    evidence: Changed loop body appears to call mapper/repository SQL access.
+    reproduction:
+      - Run the changed path with 20 or more records.
+      - Enable SQL logging.
+      - Count whether queries scale linearly with item count.
+    verification:
+      - Add a query-count or SQL-log based test if project tooling supports it.
+      - Prefer batch query or prefetch if the query count grows per item.

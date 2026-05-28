@@ -1,0 +1,22 @@
+{
+  "start_chapter": 6,
+  "end_chapter": 6,
+  "overall_score": 81,
+  "dimension_scores": {
+    "爽点密度": 7,
+    "设定一致性": 8,
+    "节奏控制": 7,
+    "人物塑造": 8,
+    "连贯性": 9,
+    "追读力": 8
+  },
+  "severity_counts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 5,
+    "low": 3
+  },
+  "critical_issues": [],
+  "report_file": "审查报告/第6章审查报告.md",
+  "notes": "核心设定无冲突，追读力良好。主要问题：章节标题命名混乱、章末危机钩子与主线联系不够明确。无critical问题，建议通过审查并优化中高优先级问题。"
+}

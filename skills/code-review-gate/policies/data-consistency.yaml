@@ -1,0 +1,14 @@
+policies:
+  - id: DATA-001
+    title: Placeholder data consistency policy
+    agent: data-consistency
+    enabled: false
+    correlate:
+      required_signals: []
+      required_facts: []
+      missing_facts: []
+    severity: medium
+    blocking: false
+    evidence: Disabled placeholder for future cheap data consistency correlation.
+    reproduction: []
+    verification: []

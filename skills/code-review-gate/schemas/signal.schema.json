@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["signal_id", "type", "file", "line", "confidence"],
+  "properties": {
+    "signal_id": { "type": "string" },
+    "type": {
+      "type": "string",
+      "enum": [
+        "transactional_async_boundary",
+        "request_userid_trust",
+        "redis_lock_without_finally",
+        "mq_listener_without_idempotency",
+        "sql_loop_detected"
+      ]
+    },
+    "file": { "type": "string" },
+    "line": { "type": "integer" },
+    "confidence": {
+      "type": "string",
+      "enum": ["deterministic", "likely", "possible"]
+    }
+  }
+}

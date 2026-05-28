@@ -1,0 +1,6 @@
+requests==2.31.0
+PyQt5==5.15.10
+you-get==0.4.1650
+yt-dlp==2023.12.30
+beautifulsoup4==4.12.3
+lxml==5.1.0

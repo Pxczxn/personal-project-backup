@@ -1,0 +1,21 @@
+policies:
+  - id: SEC-001
+    title: Request user identity must not drive tenant resource access without ownership validation
+    agent: security
+    correlate:
+      required_signals:
+        - request_userid_trust
+      required_facts:
+        - tenant_resource_query
+      missing_facts:
+        - ownership_check_detected
+    severity: high
+    blocking: true
+    evidence: Request-controlled user identity reaches a tenant/resource query and no ownership check marker was found in the changed scope.
+    reproduction:
+      - Login as user A.
+      - Call the changed endpoint with a userId belonging to user B.
+      - Check whether user B data is returned.
+    verification:
+      - Add an integration test with two users or tenants.
+      - Assert user A cannot access user B or tenant B resources.

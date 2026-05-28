@@ -1,0 +1,55 @@
+policies:
+  - id: CONC-001
+    title: Redis lock must release in finally scope
+    agent: concurrency
+    correlate:
+      required_signals:
+        - redis_lock_without_finally
+      required_facts: []
+      missing_facts: []
+    severity: high
+    blocking: true
+    evidence: Changed Redis lock code does not contain a local finally block for lock release.
+    reproduction:
+      - Trigger an exception inside the locked section.
+      - Retry the same operation.
+      - Observe whether the lock remains held or business flow is blocked.
+    verification:
+      - Add a test that throws inside the locked section.
+      - Assert lock release is attempted in finally.
+
+  - id: CONC-002
+    title: MQ listener must include idempotency protection
+    agent: concurrency
+    correlate:
+      required_signals:
+        - mq_listener_without_idempotency
+      required_facts: []
+      missing_facts: []
+    severity: high
+    blocking: true
+    evidence: Changed MQ listener code has no local idempotency marker such as messageId, dedupe, exists, processed, or idempotent.
+    reproduction:
+      - Send the same message twice.
+      - Observe whether the business effect happens twice.
+    verification:
+      - Add a duplicate-message integration or component test.
+      - Assert the business state changes exactly once.
+
+  - id: CONC-003
+    title: Transactional async boundary can escape transaction semantics
+    agent: concurrency
+    correlate:
+      required_signals:
+        - transactional_async_boundary
+      required_facts: []
+      missing_facts: []
+    severity: high
+    blocking: true
+    evidence: Changed scope combines transactional and async execution markers.
+    reproduction:
+      - Force an exception across the async boundary.
+      - Inspect whether expected transactional rollback or compensation occurs.
+    verification:
+      - Add a test that exercises the async path and failing downstream operation.
+      - Assert persistence state matches the expected transaction boundary.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "代码审查"
+  short_description: "通用 signal-first 代码审查门禁"
+  default_prompt: "使用代码审查 MVP 流水线审查当前 diff，并输出 JSON、Markdown 和 CI gate 结果。"
